@@ -56,7 +56,7 @@ export default function ShoppingItem({ item, locale, onUpdate }: ShoppingItemPro
                 : 'border-zinc-700 data-[state=checked]:bg-blue-500 data-[state=checked]:border-blue-500'
         }`}
       />
-      <div className="flex-1 min-w-0 flex flex-col justify-center">
+      <div className="flex-1 min-w-0 flex items-center gap-3">
         <span
           className={`font-medium text-lg leading-none transition-all ${
             item.checked ? 'line-through text-zinc-600' : 'text-zinc-100'
@@ -64,6 +64,17 @@ export default function ShoppingItem({ item, locale, onUpdate }: ShoppingItemPro
         >
           {name || 'Unknown'}
         </span>
+        {item.quantity != null && item.unit && (
+          <span
+            className={`text-sm px-2 py-0.5 rounded-lg flex-shrink-0 transition-all ${
+              item.checked
+                ? 'text-zinc-700 bg-zinc-800/30'
+                : 'text-zinc-400 bg-white/5 border border-white/5'
+            }`}
+          >
+            {item.quantity}{'\u00A0'}{item.unit}
+          </span>
+        )}
       </div>
       <Button
         size="sm"

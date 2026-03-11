@@ -31,28 +31,50 @@ export default function ShoppingDialog({ open, onOpenChange, locale }: ShoppingD
           <DialogTitle className="text-white">Artikel hinzufügen</DialogTitle>
         </DialogHeader>
         <form action={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3">
+          <div className="space-y-2">
+            <Label htmlFor="nameDe" className="text-zinc-400">Name</Label>
+            <Input
+              id="nameDe"
+              name="nameDe"
+              required
+              placeholder="z.B. Milch"
+              className="bg-zinc-950 border-white/10 text-white placeholder:text-zinc-600 focus-visible:ring-white/20"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label htmlFor="nameDe" className="text-zinc-400">Name</Label>
+              <Label htmlFor="quantity" className="text-zinc-400">{locale === 'de' ? 'Menge' : 'Quantity'}</Label>
               <Input
-                id="nameDe"
-                name="nameDe"
-                required
-                placeholder="z.B. Milch"
+                id="quantity"
+                name="quantity"
+                type="number"
+                step="any"
+                min="0"
+                defaultValue="1"
                 className="bg-zinc-950 border-white/10 text-white placeholder:text-zinc-600 focus-visible:ring-white/20"
               />
             </div>
-            {/* English name removed */}
-          </div>
-
-          <div className="hidden">
-            <Input type="hidden" name="quantity" value="1" />
-            <Input type="hidden" name="unit" value="Stk" />
+            <div className="space-y-2">
+              <Label htmlFor="unit" className="text-zinc-400">{locale === 'de' ? 'Einheit' : 'Unit'}</Label>
+              <select
+                id="unit"
+                name="unit"
+                defaultValue="Stk"
+                className="w-full h-10 px-3 rounded-md bg-zinc-950 border border-white/10 text-white text-sm focus:ring-white/20"
+              >
+                {UNITS.map((u) => (
+                  <option key={u.value} value={u.value}>
+                    {locale === 'de' ? u.labelDe : u.labelEn}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="flex gap-3 pt-4">
             <Button type="submit" className="flex-1 bg-white text-black hover:bg-zinc-200">
-              Hinzufügen
+              {locale === 'de' ? 'Hinzufügen' : 'Add'}
             </Button>
             <Button
               type="button"
@@ -60,7 +82,7 @@ export default function ShoppingDialog({ open, onOpenChange, locale }: ShoppingD
               onClick={() => onOpenChange(false)}
               className="border-white/10 text-white hover:bg-white/10 hover:text-white"
             >
-              Abbrechen
+              {locale === 'de' ? 'Abbrechen' : 'Cancel'}
             </Button>
           </div>
         </form>
